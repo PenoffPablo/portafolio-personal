@@ -1,13 +1,22 @@
-import React from 'react';
+import useInView from '../hooks/useInView';
 
 const Hero = () => {
-    return (
-        <section className="relative h-screen flex items-center justify-center bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white overflow-hidden">
+    const [ref, isInView] = useInView();
 
+    return (
+        <section
+            id="inicio"
+            className="relative min-h-dvh flex items-center justify-center bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white overflow-hidden pt-16"
+        >
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl -z-10"></div>
 
-            <div className="text-center px-4 max-w-4xl mx-auto">
+            <div
+                ref={ref}
+                className={`text-center px-4 max-w-4xl mx-auto transition-all duration-700 ${
+                    isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                }`}
+            >
                 <div className="mb-6 inline-block">
                     <span className="py-1 px-3 text-sm rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-medium">
                         Disponible para trabajar
