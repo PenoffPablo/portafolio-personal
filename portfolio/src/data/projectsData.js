@@ -47,6 +47,19 @@ export const professionalProjects = [
 
 export const universityProjects = [
     {
+        title: "StreamTunes - Streaming Musical Independiente",
+        description: "Plataforma de streaming para bandas independientes, sin publicidad. Reproductor con manejo de interrupciones, perfiles de banda con roles, donaciones en tiempo real vía WebSockets, moderación comunitaria y panel de métricas procesadas en segundo plano con Isolates.",
+        tech: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
+        images: [
+            "home-streamtunes.png",
+            "player-streamtunes.png",
+            "band-streamtunes.png",
+            "dashboard-streamtunes.png",
+            "upload-streamtunes.png"
+        ],
+        url: "https://github.com/PenoffPablo/STREAMTUNES_KIWI"
+    },
+    {
         title: "ParkScan - Gestión de Estacionamiento",
         description: "Sistema integral y moderno para la gestión, control y automatización de playas de estacionamiento. Permite el control de ingresos y egresos vía QR, automatización de cobros y administración de sectores en tiempo real.",
         tech: ["React 19", "Vite", "Supabase", "TailwindCSS v4"],
