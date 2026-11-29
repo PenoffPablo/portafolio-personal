@@ -25,6 +25,7 @@ export const skills = [
             { name: "Spring Boot" },
             { name: "Python" },
             { name: "Flask" },
+            { name: "FastAPI" },
             { name: "Node.js" },
         ]
     },
@@ -50,6 +51,12 @@ export const skills = [
         technologies: [
             { name: "Docker" },
             { name: "Kubernetes" },
+        ]
+    },
+    {
+        category: "Embebidos & IoT",
+        technologies: [
+            { name: "Raspberry Pi" },
         ]
     },
     {

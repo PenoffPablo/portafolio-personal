@@ -1,9 +1,23 @@
 import { useState } from 'react';
 
-const ImageCarousel = ({ images, title }) => {
+// Marcos de dispositivo: 'phone' (vertical, por defecto) o 'kiosk' (pantalla táctil horizontal 5:3, ej. Raspberry Pi 7")
+const frames = {
+    phone: {
+        wrapper: 'px-6 py-3',
+        screen: 'h-full max-h-[420px] w-[200px] rounded-[26px] border border-white/15 ring-4 ring-black/60',
+    },
+    kiosk: {
+        wrapper: 'flex-col px-16 py-6 md:px-10',
+        screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-[9px] border-[#18181b] ring-1 ring-white/10',
+    },
+};
+
+const ImageCarousel = ({ images, title, device = 'phone' }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     if (!images || images.length === 0) return null;
+    const isKiosk = device === 'kiosk';
+    const frame = frames[device] || frames.phone;
 
     const go = (by) => (e) => {
         e.stopPropagation();
@@ -12,10 +26,12 @@ const ImageCarousel = ({ images, title }) => {
 
     return (
         <div className="group/carousel relative h-full w-full select-none overflow-hidden">
-            {/* Mockup de celular — mismo tamaño que el diseño anterior para que las capturas encajen igual */}
-            <div className="absolute inset-0 flex items-center justify-center px-6 py-3">
-                <div className="relative h-full max-h-[420px] w-[200px] overflow-hidden rounded-[26px] border border-white/15 bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-4 ring-black/60">
-                    <div className="absolute left-1/2 top-1.5 z-30 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-neutral-800 ring-1 ring-neutral-700" />
+            {/* Mockup del dispositivo — el de celular mantiene el tamaño de siempre para que las capturas encajen igual */}
+            <div className={`absolute inset-0 flex items-center justify-center ${frame.wrapper}`}>
+                <div className={`relative overflow-hidden bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ${frame.screen}`}>
+                    {!isKiosk && (
+                        <div className="absolute left-1/2 top-1.5 z-30 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-neutral-800 ring-1 ring-neutral-700" />
+                    )}
 
                     <div
                         className="flex h-full transition-transform duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
@@ -39,8 +55,12 @@ const ImageCarousel = ({ images, title }) => {
                         ))}
                     </div>
 
-                    <div className="absolute bottom-1.5 left-1/2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" />
+                    {!isKiosk && (
+                        <div className="absolute bottom-1.5 left-1/2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" />
+                    )}
                 </div>
+                {/* Soporte de la pantalla táctil */}
+                {isKiosk && <div className="h-3 w-24 rounded-b-md bg-[#18181b]" aria-hidden="true" />}
             </div>
 
             {images.length > 1 && (

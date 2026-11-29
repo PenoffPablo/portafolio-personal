@@ -42,6 +42,19 @@ export const professionalProjects = [
             "gallery-agus.png"
         ],
         url: "https://aixabacur.netlify.app"
+    },
+    {
+        title: "Fotonex Studio 360",
+        description: "Sistema embebido de fotografía y video 360° para digitalizar productos. Una Raspberry Pi 5 sincroniza plato giratorio, iluminación PWM y cámara, operado desde una interfaz táctil en modo kiosco con teclado virtual, presets de ángulos y almacenamiento por SKU.",
+        tech: ["React", "TypeScript", "Python", "FastAPI", "Raspberry Pi"],
+        images: [
+            "fotonex-panel.png",
+            "fotonex-teclado.png",
+            "fotonex-grabando.png",
+            "fotonex-almacenamiento.png"
+        ],
+        device: "kiosk",
+        url: null
     }
 ];
 

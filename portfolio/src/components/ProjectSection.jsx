@@ -58,7 +58,7 @@ const ProjectRow = ({ project, index, linkLabel, privateLabelText }) => {
                         aria-hidden="true"
                         className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/0 blur-3xl transition-colors duration-700 group-hover:bg-accent/10"
                     />
-                    <ImageCarousel images={project.images} title={project.title} />
+                    <ImageCarousel images={project.images} title={project.title} device={project.device} />
                 </div>
             </div>
         </article>
