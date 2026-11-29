@@ -1,3 +1,8 @@
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/jetbrains-mono';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,4 +10,118 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  background: #0b0b0c;
+}
+
+body {
+  @apply bg-ink text-paper font-display antialiased;
+}
+
+::selection {
+  background: #d4ff3a;
+  color: #0b0b0c;
+}
+
+:focus-visible {
+  outline: 2px solid #d4ff3a;
+  outline-offset: 3px;
+}
+
+/* Grano de película sobre toda la página */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+
+  /* Link con subrayado que se dibuja al hacer hover */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Text Blur Reveal (adaptado de 21st.dev — wensity/text-blur-reveal) */
+.tbr-seg {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(var(--tbr-from, -0.45em));
+}
+.tbr-in .tbr-seg {
+  animation: tbr var(--tbr-dur, 0.7s) ease-out forwards;
+}
+@keyframes tbr {
+  50% {
+    opacity: 0.5;
+    filter: blur(5px);
+    transform: translateY(var(--tbr-mid, 0.05em));
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Aparición suave genérica */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Contacto (adaptado de 21st.dev — kedhareswer/weird-brief-cta) */
+.group\/fan:hover i,
+.group\/fan:focus-visible i {
+  transform: var(--spread) !important;
+}
+.contact-cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-cursor { display: block; }
+}
+.contact-cursor[data-label] span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 255, 58, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(212, 255, 58, 0); }
+}
+.dot-live {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tbr-seg, .reveal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .dot-live { animation: none; }
 }

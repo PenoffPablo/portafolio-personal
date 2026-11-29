@@ -1,60 +1,80 @@
-import useInView from '../hooks/useInView';
+import TextBlurReveal from './TextBlurReveal';
 
-const Hero = () => {
-    const [ref, isInView] = useInView();
+const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Flutter', 'Supabase', 'Java', 'Spring Boot'];
 
-    return (
-        <section
-            id="inicio"
-            className="relative min-h-dvh flex items-center justify-center bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white overflow-hidden pt-16"
-        >
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl -z-10"></div>
+const Hero = () => (
+    <section id="inicio" className="relative flex min-h-dvh flex-col overflow-hidden pt-16">
+        {/* Halo de acento muy sutil */}
+        <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 top-10 h-[36rem] w-[36rem] rounded-full bg-accent/[0.07] blur-[120px]"
+        />
 
-            <div
-                ref={ref}
-                className={`text-center px-4 max-w-4xl mx-auto transition-all duration-700 ${
-                    isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
-            >
-                <div className="mb-6 inline-block">
-                    <span className="py-1 px-3 text-sm rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-medium">
-                        Disponible para trabajar
-                    </span>
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pb-10 pt-12 md:px-10 md:pt-20">
+            <div className="flex items-center justify-between">
+                <span className="kicker">(00) — Hola, soy</span>
+                <span className="kicker hidden sm:block">Portfolio · {new Date().getFullYear()}</span>
+            </div>
+
+            <h1 className="my-10 font-display font-bold leading-[0.82] tracking-tightest text-paper">
+                <TextBlurReveal
+                    as="span"
+                    text="Penoff"
+                    animateBy="letters"
+                    delay={60}
+                    startOnView={false}
+                    className="block text-[clamp(5.25rem,17vw,15rem)]"
+                />
+                <TextBlurReveal
+                    as="span"
+                    text={[{ text: 'Pablo', className: 'font-serif font-normal italic tracking-tight text-accent' }]}
+                    animateBy="letters"
+                    delay={60}
+                    startOnView={false}
+                    className="block pl-[0.08em] text-[clamp(5.25rem,17vw,15rem)] md:pl-[1.2em]"
+                />
+            </h1>
+
+            <div className="grid gap-10 border-t border-line pt-8 md:grid-cols-12">
+                <div className="md:col-span-4">
+                    <span className="kicker">Software Developer</span>
+                    <div className="mt-4 flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
+                        <span className="text-sm text-paper">Disponible para trabajar</span>
+                    </div>
                 </div>
 
-                <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-                    Hola, soy <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Penoff Pablo</span>
-                </h1>
+                <div className="md:col-span-8">
+                    <p className="max-w-2xl text-2xl leading-snug text-paper md:text-4xl md:leading-[1.15]">
+                        Software Developer. Transformo ideas en código{' '}
+                        <span className="font-serif italic text-accent">escalable</span>.
+                    </p>
 
-                <p className="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    Software Developer. Transformo ideas en código escalable.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a
-                        href="#trabajos"
-                        className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold transition-all hover:scale-105 shadow-lg shadow-blue-500/25 w-full sm:w-auto text-center cursor-pointer"
-                    >
-                        Ver mis Trabajos
-                    </a>
-
-                    <a
-                        href="#contacto"
-                        className="px-8 py-4 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white rounded-lg font-medium transition-all w-full sm:w-auto text-center cursor-pointer"
-                    >
-                        Contactar
-                    </a>
+                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                        <a
+                            href="#trabajos"
+                            className="group inline-flex items-center gap-3 rounded-full bg-paper px-6 py-3 font-medium text-ink transition-colors hover:bg-accent"
+                        >
+                            Ver mis Trabajos
+                            <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                        </a>
+                        <a href="#contacto" className="link-draw pb-0.5 font-medium text-paper hover:text-accent">
+                            Contactar →
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div className="absolute bottom-10 animate-bounce">
-                <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-            </div>
-        </section>
-    );
-};
+            <ul className="mt-12 flex flex-wrap gap-x-5 gap-y-2" aria-label="Stack principal">
+                {stack.map((tech, i) => (
+                    <li key={tech} className="kicker flex items-center gap-5">
+                        {tech}
+                        {i < stack.length - 1 && <span className="text-line" aria-hidden="true">/</span>}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+);
 
 export default Hero;

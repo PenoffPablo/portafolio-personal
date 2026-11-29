@@ -1,57 +1,77 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import useActiveSection from '../hooks/useActiveSection';
 
 const sectionIds = ['inicio', 'trabajos', 'proyectos-universitarios', 'habilidades', 'contacto'];
 
 const navLinks = [
-    { href: '#inicio', label: 'Inicio', section: 'inicio', activeColor: 'text-blue-500', hoverColor: 'md:hover:text-blue-500' },
-    { href: '#trabajos', label: 'Trabajos', section: 'trabajos', activeColor: 'text-blue-500', hoverColor: 'md:hover:text-blue-500' },
-    { href: '#proyectos-universitarios', label: 'Universidad', section: 'proyectos-universitarios', activeColor: 'text-purple-500', hoverColor: 'md:hover:text-purple-500' },
-    { href: '#habilidades', label: 'Habilidades', section: 'habilidades', activeColor: 'text-blue-500', hoverColor: 'md:hover:text-blue-500' },
-    { href: '#contacto', label: 'Contacto', section: 'contacto', activeColor: 'text-blue-500', hoverColor: 'md:hover:text-blue-500' },
+    { href: '#trabajos', label: 'Trabajos', section: 'trabajos' },
+    { href: '#proyectos-universitarios', label: 'Universidad', section: 'proyectos-universitarios' },
+    { href: '#habilidades', label: 'Habilidades', section: 'habilidades' },
+    { href: '#contacto', label: 'Contacto', section: 'contacto' },
 ];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const activeSection = useActiveSection(sectionIds);
+    const linkRefs = useRef({});
+    const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    // Pastilla que se desliza bajo el link de la sección activa
+    useLayoutEffect(() => {
+        const update = () => {
+            const el = linkRefs.current[activeSection];
+            if (!el) return setPill((p) => ({ ...p, visible: false }));
+            setPill({ left: el.offsetLeft, width: el.offsetWidth, visible: true });
+        };
+        update();
+        document.fonts?.ready.then(update); // el ancho cambia cuando cargan las fuentes
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, [activeSection]);
+
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [isOpen]);
 
     return (
-        <nav className="fixed w-full z-50 top-0 start-0 border-b border-gray-800 bg-slate-900/90 backdrop-blur-md">
-            <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <>
+            <nav
+                className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+                    scrolled || isOpen ? 'bg-ink/80 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
+                }`}
+            >
+                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
+                    <a href="#inicio" className="group flex items-center gap-3" onClick={() => setIsOpen(false)}>
+                        <span className="grid h-9 w-9 place-items-center rounded-full border border-line font-display text-sm font-bold tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
+                            PP
+                        </span>
+                        <span className="hidden font-display text-sm font-medium text-paper sm:block">Pablo Penoff</span>
+                    </a>
 
-                {/* LOGO */}
-                <a href="#inicio" className="flex items-center space-x-3 rtl:space-x-reverse">
-                    <span className="self-center text-2xl font-semibold whitespace-nowrap text-white">
-                        Mi<span className="text-blue-500"> Portfolio</span>
-                    </span>
-                </a>
-
-                {/* BOTÓN HAMBURGUESA (Móvil) */}
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Abrir menú de navegación"
-                    aria-expanded={isOpen}
-                    className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-400 rounded-lg md:hidden hover:bg-gray-700 focus:outline-none"
-                >
-                    <svg className="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M1 1h15M1 7h15M1 13h15" />
-                    </svg>
-                </button>
-
-                {/* LINKS */}
-                <div className={`${isOpen ? 'block' : 'hidden'} w-full md:block md:w-auto`}>
-                    <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-700 rounded-lg bg-gray-800 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent">
+                    <ul className="relative hidden items-center gap-1 rounded-full border border-line bg-surface/60 p-1 md:flex">
+                        <span
+                            aria-hidden="true"
+                            className="absolute top-1 bottom-1 rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
+                            style={{ left: pill.left, width: pill.width, opacity: pill.visible ? 1 : 0 }}
+                        />
                         {navLinks.map((link) => {
                             const isActive = link.section === activeSection;
                             return (
                                 <li key={link.href}>
                                     <a
+                                        ref={(el) => { linkRefs.current[link.section] = el; }}
                                         href={link.href}
-                                        onClick={() => setIsOpen(false)}
-                                        className={`block py-2 px-3 rounded md:p-0 transition-colors ${
-                                            isActive
-                                                ? `${link.activeColor} font-bold`
-                                                : `text-gray-300 hover:bg-gray-700 md:hover:bg-transparent md:border-0 ${link.hoverColor}`
+                                        className={`relative z-10 block rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+                                            isActive ? 'text-ink' : 'text-muted hover:text-paper'
                                         }`}
                                         {...(isActive ? { 'aria-current': 'page' } : {})}
                                     >
@@ -61,9 +81,60 @@ const Navbar = () => {
                             );
                         })}
                     </ul>
+
+                    <div className="hidden items-center gap-2 md:flex">
+                        <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
+                        <span className="kicker">Disponible</span>
+                    </div>
+
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
+                        aria-expanded={isOpen}
+                        className="relative grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
+                    >
+                        <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? 'rotate-45' : '-translate-y-1'}`} />
+                        <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? '-rotate-45' : 'translate-y-1'}`} />
+                    </button>
+                </div>
+            </nav>
+
+            {/* Menú móvil a pantalla completa */}
+            <div
+                className={`fixed inset-0 z-40 flex flex-col justify-between bg-ink px-5 pb-10 pt-28 transition-all duration-500 md:hidden ${
+                    isOpen ? 'visible opacity-100' : 'invisible opacity-0'
+                }`}
+            >
+                <ul className="space-y-2">
+                    {navLinks.map((link, i) => (
+                        <li
+                            key={link.href}
+                            className="transition-all duration-500"
+                            style={{
+                                transitionDelay: isOpen ? `${80 + i * 60}ms` : '0ms',
+                                transform: isOpen ? 'none' : 'translateY(16px)',
+                                opacity: isOpen ? 1 : 0,
+                            }}
+                        >
+                            <a
+                                href={link.href}
+                                onClick={() => setIsOpen(false)}
+                                className={`flex items-baseline gap-4 border-b border-line py-4 font-display text-4xl font-semibold tracking-tight ${
+                                    link.section === activeSection ? 'text-accent' : 'text-paper'
+                                }`}
+                            >
+                                <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
+                    <span className="kicker">Disponible para trabajar</span>
                 </div>
             </div>
-        </nav>
+        </>
     );
 };
 

@@ -4,12 +4,12 @@ import { professionalProjects } from '../data/projectsData';
 const Projects = () => (
     <ProjectSection
         id="trabajos"
+        index="01"
+        kicker="Trabajos"
         title="Mis"
         titleAccent="Trabajos"
         subtitle="Soluciones reales a problemas complejos."
         projects={professionalProjects}
-        accentColor="blue"
-        bgClass="bg-slate-900"
         linkLabel="Visitar Sitio"
         privateLabelText="Sistema Privado"
     />

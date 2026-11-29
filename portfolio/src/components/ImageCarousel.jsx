@@ -2,44 +2,31 @@ import { useState } from 'react';
 
 const ImageCarousel = ({ images, title }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isHovering, setIsHovering] = useState(false);
 
     if (!images || images.length === 0) return null;
 
-    const handleNext = (e) => {
+    const go = (by) => (e) => {
         e.stopPropagation();
-        setCurrentIndex((prev) => (prev + 1) % images.length);
-    };
-
-    const handlePrev = (e) => {
-        e.stopPropagation();
-        setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+        setCurrentIndex((prev) => (prev + by + images.length) % images.length);
     };
 
     return (
-        <div
-            className="relative w-full h-full overflow-hidden group/carousel select-none cursor-default bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950"
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-        >
-            {/* Phone mockup container */}
-            <div className="absolute inset-0 flex items-center justify-center py-3 px-6">
-                {/* Phone frame */}
-                <div className="relative w-[200px] h-full max-h-[420px] rounded-[24px] border-[3px] border-gray-600/80 bg-black shadow-[0_0_40px_rgba(0,0,0,0.5),0_0_80px_rgba(59,130,246,0.08)] overflow-hidden">
-                    {/* Android punch-hole camera */}
-                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-[6px] h-[6px] bg-gray-800 rounded-full z-30 ring-1 ring-gray-700"></div>
+        <div className="group/carousel relative h-full w-full select-none overflow-hidden">
+            {/* Mockup de celular — mismo tamaño que el diseño anterior para que las capturas encajen igual */}
+            <div className="absolute inset-0 flex items-center justify-center px-6 py-3">
+                <div className="relative h-full max-h-[420px] w-[200px] overflow-hidden rounded-[26px] border border-white/15 bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-4 ring-black/60">
+                    <div className="absolute left-1/2 top-1.5 z-30 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-neutral-800 ring-1 ring-neutral-700" />
 
-                    {/* Screen content - carousel slides */}
                     <div
-                        className="flex transition-transform duration-500 ease-in-out h-full"
+                        className="flex h-full transition-transform duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
                         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
                     >
                         {images.map((img, idx) => (
-                            <div key={img} className="w-full h-full flex-shrink-0">
+                            <div key={img} className="h-full w-full flex-shrink-0">
                                 <img
                                     src={`/${img}`}
                                     alt={`${title} - captura ${idx + 1}`}
-                                    className="w-full h-full object-cover object-top"
+                                    className="h-full w-full object-cover object-top"
                                     loading="lazy"
                                     decoding="async"
                                     onError={(e) => {
@@ -52,55 +39,43 @@ const ImageCarousel = ({ images, title }) => {
                         ))}
                     </div>
 
-                    {/* Phone home indicator */}
-                    <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-10 h-1 bg-white/30 rounded-full z-30"></div>
+                    <div className="absolute bottom-1.5 left-1/2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" />
                 </div>
             </div>
 
-            {/* Navigation Arrows */}
             {images.length > 1 && (
                 <>
-                    <div className="absolute inset-y-0 left-0 w-1/4 z-40 flex items-center justify-start pl-1.5">
-                        <button
-                            onClick={handlePrev}
-                            className={`bg-slate-900/60 hover:bg-blue-600 text-white p-2 rounded-full backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-500 transform ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}
-                            aria-label="Imagen anterior"
-                        >
-                            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-[3]">
-                                <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        </button>
-                    </div>
+                    <button
+                        onClick={go(-1)}
+                        className="absolute left-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:opacity-0 md:group-hover/carousel:opacity-100"
+                        aria-label="Imagen anterior"
+                    >
+                        ←
+                    </button>
+                    <button
+                        onClick={go(1)}
+                        className="absolute right-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:opacity-0 md:group-hover/carousel:opacity-100"
+                        aria-label="Imagen siguiente"
+                    >
+                        →
+                    </button>
 
-                    <div className="absolute inset-y-0 right-0 w-1/4 z-40 flex items-center justify-end pr-1.5">
-                        <button
-                            onClick={handleNext}
-                            className={`bg-slate-900/60 hover:bg-blue-600 text-white p-2 rounded-full backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-500 transform ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}
-                            aria-label="Imagen siguiente"
-                        >
-                            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-[3]">
-                                <path d="M9 5l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        </button>
+                    <div className="absolute bottom-3 left-0 right-0 z-30 flex justify-center gap-1.5">
+                        {images.map((img, idx) => (
+                            <button
+                                key={img}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentIndex(idx);
+                                }}
+                                aria-label={`Ir a imagen ${idx + 1}`}
+                                className={`h-1.5 rounded-full transition-all duration-300 ${
+                                    idx === currentIndex ? 'w-5 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                                }`}
+                            />
+                        ))}
                     </div>
                 </>
-            )}
-
-            {/* Progress dots */}
-            {images.length > 1 && (
-                <div className={`absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-30 transition-all duration-500 ${isHovering ? 'opacity-100' : 'opacity-60'}`}>
-                    {images.map((img, idx) => (
-                        <button
-                            key={img}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setCurrentIndex(idx);
-                            }}
-                            aria-label={`Ir a imagen ${idx + 1}`}
-                            className={`h-1.5 rounded-full transition-all duration-400 ${idx === currentIndex ? 'bg-blue-500 w-5' : 'bg-white/30 w-1.5 hover:bg-white/50'}`}
-                        />
-                    ))}
-                </div>
             )}
         </div>
     );

@@ -1,50 +1,51 @@
 import useInView from '../hooks/useInView';
+import TextBlurReveal from './TextBlurReveal';
 import { skills } from '../data/skillsData';
 
 const Skills = () => {
     const [ref, isInView] = useInView();
 
     return (
-        <section id="habilidades" className="py-20 bg-slate-800 relative overflow-hidden">
-
-            {/* Elementos decorativos de fondo */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-3xl"></div>
-                <div className="absolute top-[20%] -left-[10%] w-[400px] h-[400px] rounded-full bg-blue-600/10 blur-3xl"></div>
-            </div>
-
-            <div
-                ref={ref}
-                className={`max-w-7xl mx-auto px-4 relative z-10 transition-all duration-700 ${
-                    isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
-            >
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                        Mis <span className="text-blue-500">Habilidades</span>
-                    </h2>
-                    <div className="w-24 h-1 bg-blue-500 mx-auto rounded-full"></div>
-                    <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
+        <section id="habilidades" className="border-t border-line py-24 md:py-32">
+            <div className="mx-auto max-w-7xl px-5 md:px-10">
+                <header className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
+                    <div className="md:col-span-7">
+                        <span className="kicker">(03) — Stack</span>
+                        <TextBlurReveal
+                            as="h2"
+                            text={[
+                                { text: 'Mis' },
+                                { text: 'Habilidades', className: 'font-serif font-normal italic text-accent' },
+                            ]}
+                            className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl"
+                        />
+                    </div>
+                    <p className="text-muted md:col-span-5 md:text-right">
                         Stack tecnológico diverso. Me adapto a la herramienta adecuada para cada problema, ya sea SQL, NoSQL, Java o Python.
                     </p>
-                </div>
+                </header>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    {skills.map((skillGroup) => (
-                        <div key={skillGroup.category} className="bg-slate-900/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6 hover:border-blue-500/50 transition-colors duration-300">
-                            <h3 className="text-xl font-bold text-white mb-6 border-b border-slate-700 pb-2 flex items-center gap-2">
-                                <span className="text-blue-500">#</span> {skillGroup.category}
-                            </h3>
-
-                            <div className="space-y-4">
-                                {skillGroup.technologies.map((tech) => (
-                                    <div key={tech.name} className="flex justify-between items-center group">
-                                        <span className="text-gray-300 font-medium group-hover:text-blue-400 transition-colors">
-                                            {tech.name}
-                                        </span>
-                                    </div>
-                                ))}
+                <div
+                    ref={ref}
+                    className={`reveal ${isInView ? 'is-in' : ''} grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4`}
+                >
+                    {skills.map((group, gi) => (
+                        <div key={group.category} className="border-t border-line pt-6">
+                            <div className="flex items-baseline justify-between">
+                                <h3 className="kicker text-paper">{group.category}</h3>
+                                <span className="font-mono text-xs text-accent">0{gi + 1}</span>
                             </div>
+                            <ul className="mt-6 space-y-3">
+                                {group.technologies.map((tech) => (
+                                    <li
+                                        key={tech.name}
+                                        className="group flex items-center gap-3 font-display text-xl text-paper/90 transition-colors hover:text-accent"
+                                    >
+                                        <span className="h-px w-3 bg-line transition-all duration-300 group-hover:w-6 group-hover:bg-accent" aria-hidden="true" />
+                                        {tech.name}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     ))}
                 </div>

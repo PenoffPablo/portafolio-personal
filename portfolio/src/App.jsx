@@ -7,12 +7,15 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="antialiased bg-slate-900 min-h-screen text-white">
+    <div className="min-h-screen bg-ink text-paper">
+      <div className="grain" aria-hidden="true" />
       <Navbar />
-      <Hero />
-      <Projects />
-      <UniversityProjects />
-      <Skills />
+      <main>
+        <Hero />
+        <Projects />
+        <UniversityProjects />
+        <Skills />
+      </main>
       <Footer />
     </div>
   );

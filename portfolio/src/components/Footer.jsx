@@ -1,52 +1,203 @@
-import useInView from '../hooks/useInView';
+import { useEffect, useRef, useState } from 'react';
+import TextBlurReveal from './TextBlurReveal';
+
+/**
+ * Sección de contacto. Adaptada de 21st.dev — kedhareswer/weird-brief-cta:
+ * titular gigante, botones "magnéticos" que siguen al puntero, píldora que copia
+ * el email con aviso, etiqueta contextual junto al cursor y un abanico de
+ * capturas que se despliega al pasar el mouse (acá con capturas de mis proyectos).
+ */
+
+const EMAIL = 'pablopenoff@hotmail.com';
+
+const PULL = [0.22, 0.32];
+const PULL_INNER = [0.12, 0.16];
+const magnet = (dx, dy, k) => `translate(${(dx * k[0]).toFixed(1)}px, ${(dy * k[1]).toFixed(1)}px)`;
+
+const FAN = [
+    { src: '/home-extrarango.png', rot: '-7deg', spread: 'translate(-46%, 10%) rotate(-17deg)' },
+    { src: '/Home-ParkScan.png', rot: '6deg', spread: 'translate(46%, 10%) rotate(15deg)' },
+    { src: '/home-streamtunes.png', rot: '-1deg', spread: 'translateY(-12%) rotate(-2deg)' },
+];
+
+const socials = [
+    { label: 'GitHub', href: 'https://github.com/PenoffPablo' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/pablopenoff' },
+];
 
 const Footer = () => {
-    const [ref, isInView] = useInView();
+    const cursorRef = useRef(null);
+    const labelRef = useRef(null);
+    const st = useRef({ fine: false, still: false, magnet: null, box: null, label: '' });
+    const [toast, setToast] = useState({ text: '', on: false });
+    const toastTimer = useRef(0);
+
+    useEffect(() => {
+        const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const fp = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const sync = () => {
+            st.current.still = rm.matches;
+            st.current.fine = fp.matches;
+        };
+        sync();
+        rm.addEventListener('change', sync);
+        fp.addEventListener('change', sync);
+        return () => {
+            rm.removeEventListener('change', sync);
+            fp.removeEventListener('change', sync);
+            clearTimeout(toastTimer.current);
+        };
+    }, []);
+
+    const say = (text) => {
+        setToast({ text, on: true });
+        clearTimeout(toastTimer.current);
+        toastTimer.current = setTimeout(() => setToast((t) => ({ ...t, on: false })), 2600);
+    };
+
+    const releaseMagnet = () => {
+        const m = st.current.magnet;
+        if (m) {
+            m.style.transform = '';
+            m.removeAttribute('data-near');
+            if (m.firstElementChild) m.firstElementChild.style.transform = '';
+        }
+        st.current.magnet = null;
+        st.current.box = null;
+    };
+
+    const onMove = (ev) => {
+        if (ev.pointerType !== 'mouse') return;
+        const s = st.current;
+        const t = ev.target;
+
+        // Etiqueta contextual que sigue al cursor
+        const hit = t.closest?.('[data-cursor]');
+        const label = hit ? hit.getAttribute('data-cursor') : '';
+        if (label !== s.label) {
+            s.label = label;
+            if (labelRef.current) labelRef.current.textContent = label;
+            cursorRef.current?.toggleAttribute('data-label', !!label);
+        }
+        if (cursorRef.current && s.fine) {
+            cursorRef.current.style.transform = `translate3d(${ev.clientX}px, ${ev.clientY}px, 0)`;
+        }
+
+        // Botones magnéticos
+        const mag = s.fine && !s.still ? t.closest?.('[data-magnet]') : null;
+        if (mag !== s.magnet) {
+            releaseMagnet();
+            if (mag) {
+                s.magnet = mag;
+                s.box = mag.getBoundingClientRect();
+                mag.setAttribute('data-near', '');
+            }
+        }
+        if (s.magnet && s.box) {
+            const dx = ev.clientX - (s.box.left + s.box.width / 2);
+            const dy = ev.clientY - (s.box.top + s.box.height / 2);
+            s.magnet.style.transform = magnet(dx, dy, PULL);
+            if (s.magnet.firstElementChild) s.magnet.firstElementChild.style.transform = magnet(dx, dy, PULL_INNER);
+        }
+    };
+
+    const onLeave = () => {
+        cursorRef.current?.removeAttribute('data-label');
+        st.current.label = '';
+        releaseMagnet();
+    };
+
+    const copyEmail = () => {
+        const done = () => say('Email copiado. ¡Hablemos!');
+        if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, () => say(EMAIL));
+        else say(EMAIL);
+    };
+
+    const pillBase =
+        'relative inline-flex h-14 items-center rounded-full px-6 font-medium transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] data-[near]:duration-100 data-[near]:ease-linear';
 
     return (
-        <footer id="contacto" className="bg-slate-950 py-12 border-t border-slate-800 text-center">
-            <div
-                ref={ref}
-                className={`max-w-7xl mx-auto px-4 transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                    }`}
-            >
-                {/* Llamada a la acción */}
-                <h3 className="text-2xl font-bold text-white mb-6">
-                    ¿Tienes un proyecto en mente?
-                </h3>
-                <p className="text-gray-400 mb-8 max-w-md mx-auto">
-                    Actualmente estoy abierto a nuevas oportunidades.
-                    Si buscas un desarrollador comprometido, hablemos.
-                </p>
+        <footer id="contacto" className="relative overflow-hidden border-t border-line" onPointerMove={onMove} onPointerLeave={onLeave}>
+            <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 md:px-10 md:pt-36">
+                <span className="kicker">(04) — Contacto</span>
 
-                {/* Botón de Email — CAMBIÁ ESTE EMAIL POR EL TUYO */}
-                <a
-                    href="mailto:pablopenoff@hotmail.com"
-                    className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition-all hover:scale-105 shadow-lg shadow-blue-500/30 mb-12"
-                >
-                    Envíame un correo
-                </a>
+                <div className="relative mt-6">
+                    <TextBlurReveal
+                        as="h2"
+                        text={[
+                            { text: '¿Tienes un proyecto en' },
+                            { text: 'mente?', className: 'font-serif font-normal italic text-accent' },
+                        ]}
+                        className="max-w-[11ch] font-display text-[clamp(3.4rem,9.5vw,9.5rem)] font-bold leading-[0.88] tracking-tightest text-paper"
+                    />
 
-                {/* Redes Sociales */}
-                <div className="flex justify-center gap-8 mb-8">
-                    {/* GitHub */}
-                    <a href="https://github.com/PenoffPablo" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition transform hover:scale-110" aria-label="GitHub">
-                        <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                        </svg>
-                    </a>
-
-                    {/* LinkedIn */}
-                    <a href="https://linkedin.com/in/pablopenoff" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-500 transition transform hover:scale-110" aria-label="LinkedIn">
-                        <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
-                        </svg>
+                    {/* Abanico de capturas (solo desktop) */}
+                    <a
+                        href="#trabajos"
+                        data-cursor="Ver trabajos"
+                        aria-label="Ver mis trabajos"
+                        className="group/fan absolute right-[4%] top-0 hidden aspect-[3/4] w-[clamp(150px,15vw,220px)] lg:block"
+                    >
+                        {FAN.map((card) => (
+                            <i
+                                key={card.src}
+                                className="absolute inset-0 rounded-2xl border-2 border-ink bg-cover bg-top shadow-[8px_10px_0_rgba(212,255,58,0.85)] transition-transform duration-700 ease-[cubic-bezier(.2,1.5,.4,1)]"
+                                style={{ backgroundImage: `url(${card.src})`, transform: `rotate(${card.rot})`, '--spread': card.spread }}
+                            />
+                        ))}
                     </a>
                 </div>
 
-                <p className="text-gray-600 text-sm">
-                    &copy; {new Date().getFullYear()} Penoff Pablo. Todos los derechos reservados.
+                <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
+                    Actualmente estoy abierto a nuevas oportunidades. Si buscas un desarrollador comprometido, hablemos.
                 </p>
+
+                <div className="mt-10 flex flex-wrap gap-3">
+                    <a href={`mailto:${EMAIL}`} data-magnet="" data-cursor="Escribime" className={`${pillBase} bg-accent text-ink`}>
+                        <span className="inline-flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)]">
+                            Envíame un correo <span aria-hidden="true">→</span>
+                        </span>
+                    </a>
+                    <button
+                        type="button"
+                        onClick={copyEmail}
+                        data-magnet=""
+                        data-cursor="Copiar"
+                        className={`${pillBase} text-paper shadow-[inset_0_0_0_1.5px_rgba(237,237,237,0.35)] hover:shadow-[inset_0_0_0_1.5px_#d4ff3a]`}
+                    >
+                        <span className="font-mono text-sm transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)]">{EMAIL}</span>
+                    </button>
+                </div>
+
+                <div className="mt-24 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+                    <ul className="flex gap-8">
+                        {socials.map((s) => (
+                            <li key={s.label}>
+                                <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-draw pb-0.5 text-paper hover:text-accent">
+                                    {s.label} ↗
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="kicker">&copy; {new Date().getFullYear()} Penoff Pablo. Todos los derechos reservados.</p>
+                    <a href="#inicio" className="kicker link-draw pb-0.5 hover:text-accent">Volver arriba ↑</a>
+                </div>
+            </div>
+
+            {/* Aviso al copiar */}
+            <div
+                role="status"
+                aria-live="polite"
+                className={`fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-5 py-3 text-sm font-bold text-ink transition-transform duration-500 ease-[cubic-bezier(.2,1.5,.4,1)] ${
+                    toast.on ? 'translate-y-0' : 'translate-y-[calc(100%+3rem)]'
+                }`}
+            >
+                {toast.text}
+            </div>
+
+            {/* Etiqueta que acompaña al cursor */}
+            <div ref={cursorRef} className="contact-cursor pointer-events-none fixed left-0 top-0 z-[80]" aria-hidden="true">
+                <span ref={labelRef} className="kicker absolute left-4 top-4 origin-top-left scale-50 whitespace-nowrap rounded-full bg-accent px-2.5 py-1.5 text-ink opacity-0 transition-all duration-300" />
             </div>
         </footer>
     );
