@@ -46,6 +46,13 @@ export const skills = [
         ]
     },
     {
+        category: "Cloud & DevOps",
+        technologies: [
+            { name: "Docker" },
+            { name: "Kubernetes" },
+        ]
+    },
+    {
         category: "Herramientas & Otros",
         technologies: [
             { name: "Git & GitHub" },
