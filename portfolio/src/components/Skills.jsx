@@ -27,7 +27,7 @@ const Skills = () => {
 
                 <div
                     ref={ref}
-                    className={`reveal ${isInView ? 'is-in' : ''} grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4`}
+                    className={`reveal ${isInView ? 'is-in' : ''} grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3`}
                 >
                     {skills.map((group, gi) => (
                         <div key={group.category} className="border-t border-line pt-6">

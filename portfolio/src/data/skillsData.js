@@ -4,15 +4,25 @@ export const skills = [
         technologies: [
             { name: "React" },
             { name: "Next.js" },
-            { name: "Tailwind CSS" },
+            { name: "TypeScript" },
             { name: "JavaScript (ES6+)" },
+            { name: "Tailwind CSS" },
             { name: "HTML5 & CSS3" },
+            { name: "Vite" },
+        ]
+    },
+    {
+        category: "Mobile",
+        technologies: [
+            { name: "Flutter" },
+            { name: "Dart" },
         ]
     },
     {
         category: "Backend",
         technologies: [
             { name: "Java" },
+            { name: "Spring Boot" },
             { name: "Python" },
             { name: "Flask" },
             { name: "Node.js" },
@@ -21,8 +31,18 @@ export const skills = [
     {
         category: "Bases de Datos",
         technologies: [
+            { name: "PostgreSQL" },
             { name: "MySQL" },
             { name: "MongoDB" },
+            { name: "Supabase" },
+            { name: "Prisma" },
+        ]
+    },
+    {
+        category: "IA",
+        technologies: [
+            { name: "Claude" },
+            { name: "Claude Code" },
         ]
     },
     {

@@ -1,6 +1,6 @@
 import TextBlurReveal from './TextBlurReveal';
 
-const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Flutter', 'Supabase', 'Java', 'Spring Boot'];
+const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Flutter', 'Supabase', 'Java', 'Spring Boot', 'Claude'];
 
 const Hero = () => (
     <section id="inicio" className="relative flex min-h-dvh flex-col overflow-hidden pt-16">
