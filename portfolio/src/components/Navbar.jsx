@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import useActiveSection from '../hooks/useActiveSection';
+import { EMAIL, SOCIALS } from '../data/contactData';
 
 const sectionIds = ['inicio', 'trabajos', 'proyectos-universitarios', 'habilidades', 'contacto'];
 
@@ -32,7 +33,7 @@ const Navbar = () => {
             setPill({ left: el.offsetLeft, width: el.offsetWidth, visible: true });
         };
         update();
-        document.fonts?.ready.then(update); // el ancho cambia cuando cargan las fuentes
+        document.fonts?.ready.then(update);
         window.addEventListener('resize', update);
         return () => window.removeEventListener('resize', update);
     }, [activeSection]);
@@ -46,7 +47,7 @@ const Navbar = () => {
         <>
             <nav
                 className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-                    scrolled || isOpen ? 'bg-ink/80 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
+                    scrolled || isOpen ? 'border-b border-line bg-ink/80 backdrop-blur-md' : 'border-b border-transparent'
                 }`}
             >
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
@@ -60,7 +61,7 @@ const Navbar = () => {
                     <ul className="relative hidden items-center gap-1 rounded-full border border-line bg-surface/60 p-1 md:flex">
                         <span
                             aria-hidden="true"
-                            className="absolute top-1 bottom-1 rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
+                            className="absolute bottom-1 top-1 rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
                             style={{ left: pill.left, width: pill.width, opacity: pill.visible ? 1 : 0 }}
                         />
                         {navLinks.map((link) => {
@@ -82,20 +83,34 @@ const Navbar = () => {
                         })}
                     </ul>
 
-                    <div className="hidden items-center gap-2 md:flex">
-                        <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
-                        <span className="kicker">Disponible</span>
-                    </div>
-
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
-                        aria-expanded={isOpen}
-                        className="relative grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
+                    <a
+                        href="#contacto"
+                        className="hidden items-center gap-2 rounded-full border border-line px-3.5 py-1.5 transition-colors hover:border-accent md:inline-flex"
                     >
-                        <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? 'rotate-45' : '-translate-y-1'}`} />
-                        <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? '-rotate-45' : 'translate-y-1'}`} />
-                    </button>
+                        <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
+                        <span className="kicker text-paper">Disponible</span>
+                    </a>
+
+                    <div className="flex items-center gap-2 md:hidden">
+                        <a
+                            href="#contacto"
+                            onClick={() => setIsOpen(false)}
+                            className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-accent hover:text-accent"
+                        >
+                            <span className="h-1.5 w-1.5 rounded-full bg-accent dot-live" aria-hidden="true" />
+                            Contacto
+                        </a>
+                        <button
+                            type="button"
+                            onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
+                            aria-expanded={isOpen}
+                            className="relative grid h-10 w-10 place-items-center rounded-full border border-line"
+                        >
+                            <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? 'rotate-45' : '-translate-y-1'}`} />
+                            <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? '-rotate-45' : 'translate-y-1'}`} />
+                        </button>
+                    </div>
                 </div>
             </nav>
 
@@ -129,9 +144,27 @@ const Navbar = () => {
                         </li>
                     ))}
                 </ul>
-                <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
-                    <span className="kicker">Disponible para trabajar</span>
+                <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                        {SOCIALS.map((s) => (
+                            <a
+                                key={s.label}
+                                href={s.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="link-draw pb-0.5 text-paper hover:text-accent"
+                            >
+                                {s.label} ↗
+                            </a>
+                        ))}
+                        <a href={`mailto:${EMAIL}`} className="font-mono text-xs text-muted hover:text-accent">
+                            {EMAIL}
+                        </a>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
+                        <span className="kicker">Disponible para trabajar</span>
+                    </div>
                 </div>
             </div>
         </>

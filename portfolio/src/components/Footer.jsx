@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import TextBlurReveal from './TextBlurReveal';
+import { EMAIL, SOCIALS } from '../data/contactData';
 
 /**
  * Sección de contacto. Adaptada de 21st.dev — kedhareswer/weird-brief-cta:
@@ -7,8 +8,6 @@ import TextBlurReveal from './TextBlurReveal';
  * el email con aviso, etiqueta contextual junto al cursor y un abanico de
  * capturas que se despliega al pasar el mouse (acá con capturas de mis proyectos).
  */
-
-const EMAIL = 'pablopenoff@hotmail.com';
 
 const PULL = [0.22, 0.32];
 const PULL_INNER = [0.12, 0.16];
@@ -18,11 +17,6 @@ const FAN = [
     { src: '/home-extrarango.png', rot: '-7deg', spread: 'translate(-46%, 10%) rotate(-17deg)' },
     { src: '/Home-ParkScan.png', rot: '6deg', spread: 'translate(46%, 10%) rotate(15deg)' },
     { src: '/home-streamtunes.png', rot: '-1deg', spread: 'translateY(-12%) rotate(-2deg)' },
-];
-
-const socials = [
-    { label: 'GitHub', href: 'https://github.com/PenoffPablo' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/pablopenoff' },
 ];
 
 const Footer = () => {
@@ -118,7 +112,7 @@ const Footer = () => {
 
     return (
         <footer id="contacto" className="relative overflow-hidden border-t border-line" onPointerMove={onMove} onPointerLeave={onLeave}>
-            <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 md:px-10 md:pt-36">
+            <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-20 md:px-10 md:pt-36">
                 <span className="kicker">(04) — Contacto</span>
 
                 <div className="relative mt-6">
@@ -169,9 +163,9 @@ const Footer = () => {
                     </button>
                 </div>
 
-                <div className="mt-24 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+                <div className="mt-20 flex flex-col gap-6 border-t border-line pt-8 md:mt-24 md:flex-row md:items-center md:justify-between">
                     <ul className="flex gap-8">
-                        {socials.map((s) => (
+                        {SOCIALS.map((s) => (
                             <li key={s.label}>
                                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-draw pb-0.5 text-paper hover:text-accent">
                                     {s.label} ↗

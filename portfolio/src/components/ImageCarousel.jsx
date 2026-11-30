@@ -3,12 +3,12 @@ import { useState } from 'react';
 // Marcos de dispositivo: 'phone' (vertical, por defecto) o 'kiosk' (pantalla táctil horizontal 5:3, ej. Raspberry Pi 7")
 const frames = {
     phone: {
-        wrapper: 'px-6 py-3',
-        screen: 'h-full max-h-[420px] w-[200px] rounded-[26px] border border-white/15 ring-4 ring-black/60',
+        wrapper: 'px-4 py-3 md:px-6',
+        screen: 'h-full max-h-[420px] w-[154px] rounded-[22px] border border-white/15 ring-4 ring-black/60 md:w-[200px] md:rounded-[26px]',
     },
     kiosk: {
-        wrapper: 'flex-col px-16 py-6 md:px-10',
-        screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-[9px] border-[#18181b] ring-1 ring-white/10',
+        wrapper: 'flex-col px-12 py-5 sm:px-14 md:px-10 md:py-6',
+        screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-[7px] border-[#18181b] ring-1 ring-white/10 md:border-[9px]',
     },
 };
 
@@ -26,7 +26,7 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
 
     return (
         <div className="group/carousel relative h-full w-full select-none overflow-hidden">
-            {/* Mockup del dispositivo — el de celular mantiene el tamaño de siempre para que las capturas encajen igual */}
+            {/* Mockup del dispositivo */}
             <div className={`absolute inset-0 flex items-center justify-center ${frame.wrapper}`}>
                 <div className={`relative overflow-hidden bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ${frame.screen}`}>
                     {!isKiosk && (
@@ -59,41 +59,51 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
                         <div className="absolute bottom-1.5 left-1/2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" />
                     )}
                 </div>
-                {/* Soporte de la pantalla táctil */}
                 {isKiosk && <div className="h-3 w-24 rounded-b-md bg-[#18181b]" aria-hidden="true" />}
             </div>
 
             {images.length > 1 && (
                 <>
                     <button
+                        type="button"
                         onClick={go(-1)}
-                        className="absolute left-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:opacity-0 md:group-hover/carousel:opacity-100"
+                        className="absolute left-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink md:left-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100"
                         aria-label="Imagen anterior"
                     >
                         ←
                     </button>
                     <button
+                        type="button"
                         onClick={go(1)}
-                        className="absolute right-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:opacity-0 md:group-hover/carousel:opacity-100"
+                        className="absolute right-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink md:right-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100"
                         aria-label="Imagen siguiente"
                     >
                         →
                     </button>
 
-                    <div className="absolute bottom-3 left-0 right-0 z-30 flex justify-center gap-1.5">
-                        {images.map((img, idx) => (
-                            <button
-                                key={img}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setCurrentIndex(idx);
-                                }}
-                                aria-label={`Ir a imagen ${idx + 1}`}
-                                className={`h-1.5 rounded-full transition-all duration-300 ${
-                                    idx === currentIndex ? 'w-5 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'
-                                }`}
-                            />
-                        ))}
+                    <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center md:bottom-2.5">
+                        {images.map((img, idx) => {
+                            const active = idx === currentIndex;
+                            return (
+                                <button
+                                    key={img}
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setCurrentIndex(idx);
+                                    }}
+                                    aria-label={`Ir a imagen ${idx + 1}`}
+                                    aria-current={active ? 'true' : undefined}
+                                    className="grid min-h-[24px] min-w-[24px] place-items-center [touch-action:manipulation]"
+                                >
+                                    <span
+                                        className={`block h-1.5 rounded-full transition-all duration-300 ${
+                                            active ? 'w-5 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                                        }`}
+                                    />
+                                </button>
+                            );
+                        })}
                     </div>
                 </>
             )}

@@ -90,6 +90,42 @@ body {
   transform: none;
 }
 
+/* En mobile las tarjetas de proyecto van en carrusel horizontal: no ocultar las tarjetas laterales */
+@media (min-width: 768px) {
+  .reveal-desktop {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal-desktop.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Carrusel horizontal de proyectos en mobile */
+@media (max-width: 767px) {
+  .projects-track {
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .projects-track {
+    scroll-behavior: smooth;
+  }
+}
+
+@supports not (scrollbar-width: none) {
+  .projects-track::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Contacto (adaptado de 21st.dev — kedhareswer/weird-brief-cta) */
 .group\/fan:hover i,
 .group\/fan:focus-visible i {
@@ -116,7 +152,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tbr-seg, .reveal {
+  .tbr-seg, .reveal, .reveal-desktop {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
