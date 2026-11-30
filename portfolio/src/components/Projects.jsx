@@ -8,10 +8,11 @@ const Projects = () => (
         kicker="Trabajos"
         title="Mis"
         titleAccent="Trabajos"
-        subtitle="Soluciones reales a problemas complejos."
+        subtitle="Sistemas desarrollados para empresas, comercios y equipamiento de estudio."
         projects={professionalProjects}
         linkLabel="Visitar Sitio"
         privateLabelText="Sistema Privado"
+        className="border-t border-line"
     />
 );
 

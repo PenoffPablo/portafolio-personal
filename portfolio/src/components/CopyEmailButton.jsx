@@ -60,10 +60,10 @@ const CopyEmailButton = ({ className = '', label }) => {
                 onClick={handleCopy}
                 data-copied={isCopied ? '' : undefined}
                 data-failed={isFailed ? '' : undefined}
-                className={`inline-flex min-h-[36px] min-w-[36px] items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                className={`inline-flex min-h-[40px] min-w-[40px] items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition-colors ${
                     isCopied
                         ? 'border-accent text-accent'
-                        : 'border-line bg-surface/60 text-paper/90 hover:border-accent hover:text-accent'
+                        : 'border-edge bg-surface/80 text-paper hover:border-accent hover:text-accent'
                 }`}
             >
                 {isCopied ? (

@@ -67,18 +67,18 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
                     <button
                         type="button"
                         onClick={go(-1)}
-                        className="absolute left-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink md:left-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100"
+                        className="absolute left-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-edge bg-ink/80 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink focus-visible:opacity-100 md:left-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100 md:group-focus-within/carousel:opacity-100"
                         aria-label="Imagen anterior"
                     >
-                        ←
+                        <span aria-hidden="true">←</span>
                     </button>
                     <button
                         type="button"
                         onClick={go(1)}
-                        className="absolute right-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink/70 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink md:right-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100"
+                        className="absolute right-2.5 top-1/2 z-40 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-edge bg-ink/80 text-paper backdrop-blur transition-all duration-300 [touch-action:manipulation] hover:border-accent hover:bg-accent hover:text-ink focus-visible:opacity-100 md:right-3 md:h-10 md:w-10 md:opacity-0 md:group-hover/carousel:opacity-100 md:group-focus-within/carousel:opacity-100"
                         aria-label="Imagen siguiente"
                     >
-                        →
+                        <span aria-hidden="true">→</span>
                     </button>
 
                     <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center md:bottom-2.5">

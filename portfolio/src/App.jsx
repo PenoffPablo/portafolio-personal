@@ -9,8 +9,14 @@ function App() {
   return (
     <div className="min-h-screen bg-ink text-paper">
       <div className="grain" aria-hidden="true" />
+      <a
+        href="#contenido"
+        className="visually-hidden fixed left-4 top-4 z-[90] rounded-full bg-accent px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-ink"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <Projects />
         <UniversityProjects />

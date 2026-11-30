@@ -1,9 +1,10 @@
 import useInView from '../hooks/useInView';
 import TextBlurReveal from './TextBlurReveal';
-import { skills } from '../data/skillsData';
+import { credentials, skills } from '../data/skillsData';
 
 const Skills = () => {
     const [ref, isInView] = useInView();
+    const [credsRef, credsInView] = useInView();
 
     return (
         <section id="habilidades" className="border-t border-line py-16 md:py-32">
@@ -21,7 +22,7 @@ const Skills = () => {
                         />
                     </div>
                     <p className="text-muted md:col-span-5 md:text-right">
-                        Stack tecnológico diverso. Me adapto a la herramienta adecuada para cada problema, ya sea SQL, NoSQL, Java o Python.
+                        Lenguajes, frameworks y bases de datos que uso habitualmente en desarrollo web, móvil, backend y sistemas embebidos.
                     </p>
                 </header>
 
@@ -41,13 +42,50 @@ const Skills = () => {
                                         key={tech.name}
                                         className="group flex items-center gap-2.5 font-display text-[15px] text-paper/90 transition-colors hover:text-accent sm:text-lg md:gap-3 md:text-xl"
                                     >
-                                        <span className="h-px w-2.5 shrink-0 bg-line transition-all duration-300 group-hover:w-5 group-hover:bg-accent md:w-3 md:group-hover:w-6" aria-hidden="true" />
+                                        <span className="h-px w-2.5 shrink-0 bg-edge transition-all duration-300 group-hover:w-5 group-hover:bg-accent md:w-3 md:group-hover:w-6" aria-hidden="true" />
                                         <span>{tech.name}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                     ))}
+                </div>
+
+                <div
+                    ref={credsRef}
+                    className={`reveal ${credsInView ? 'is-in' : ''} mt-14 border-t border-line pt-12 md:mt-24 md:grid md:grid-cols-12 md:gap-10 md:pt-16`}
+                >
+                    <div className="mb-8 md:col-span-4 md:mb-0">
+                        <span className="kicker">Credenciales</span>
+                        <h3 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-paper md:text-4xl">
+                            Formación &amp;{' '}
+                            <span className="font-serif font-normal italic text-accent">Certificaciones</span>
+                        </h3>
+                        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                            Formación académica, certificaciones técnicas y nivel de idioma acreditado.
+                        </p>
+                    </div>
+
+                    <ul className="divide-y divide-line border-y border-line md:col-span-8">
+                        {credentials.map((item) => (
+                            <li key={item.title} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 md:py-5">
+                                <div>
+                                    <p className="font-display text-base font-medium text-paper md:text-lg">
+                                        {item.title}
+                                    </p>
+                                    <p className="mt-0.5 text-sm text-muted">
+                                        <span className="text-paper/85">{item.issuer}</span>
+                                        {' · '}
+                                        {item.detail}
+                                    </p>
+                                </div>
+                                <div className="flex shrink-0 items-center gap-3 font-mono text-xs uppercase tracking-wider">
+                                    <span className="text-muted">{item.type}</span>
+                                    <span className="tabular-nums text-accent">{item.date}</span>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>

@@ -157,7 +157,7 @@ const Footer = () => {
                         onClick={copyEmail}
                         data-magnet=""
                         data-cursor="Copiar"
-                        className={`${pillBase} text-paper shadow-[inset_0_0_0_1.5px_rgba(237,237,237,0.35)] hover:shadow-[inset_0_0_0_1.5px_#d4ff3a]`}
+                        className={`${pillBase} text-paper shadow-[inset_0_0_0_1.5px_rgba(237,237,237,0.42)] hover:shadow-[inset_0_0_0_1.5px_#d4ff3a]`}
                     >
                         <span className="font-mono text-sm transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)]">{EMAIL}</span>
                     </button>
@@ -168,13 +168,13 @@ const Footer = () => {
                         {SOCIALS.map((s) => (
                             <li key={s.label}>
                                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-draw pb-0.5 text-paper hover:text-accent">
-                                    {s.label} ↗
+                                    {s.label} <span aria-hidden="true">↗</span>
                                 </a>
                             </li>
                         ))}
                     </ul>
-                    <p className="kicker">&copy; {new Date().getFullYear()} Penoff Pablo. Todos los derechos reservados.</p>
-                    <a href="#inicio" className="kicker link-draw pb-0.5 hover:text-accent">Volver arriba ↑</a>
+                    <p className="kicker">&copy; {new Date().getFullYear()} Pablo Penoff. Todos los derechos reservados.</p>
+                    <a href="#inicio" className="kicker link-draw pb-0.5 hover:text-accent">Volver arriba <span aria-hidden="true">↑</span></a>
                 </div>
             </div>
 

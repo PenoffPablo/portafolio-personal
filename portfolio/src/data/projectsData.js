@@ -1,7 +1,32 @@
 export const professionalProjects = [
     {
+        title: "E-commerce ExtraRango",
+        description: "Plataforma B2B de pedidos y administración en Next.js y TypeScript. Incluye lógica bimonetaria (USD/ARS) con cotización en tiempo real, autenticación por roles, control de stock y emisión de remitos y documentos fiscales.",
+        tech: ["Next.js", "TypeScript", "Tailwind", "MySQL", "Prisma"],
+        images: [
+            "home-extrarango.png",
+            "admin-panel-extrarango.png",
+            "login-extrarango.png",
+            "register-extrarango.png"
+        ],
+        url: "https://www.extrarango.com"
+    },
+    {
+        title: "Fotonex Studio 360",
+        description: "Sistema embebido de fotografía y video 360° para digitalizar productos. Una Raspberry Pi 5 sincroniza plato giratorio, iluminación PWM y cámara desde una interfaz táctil en modo kiosco con compresión optimizada de imágenes, teclado virtual, presets de ángulos y guardado por SKU.",
+        tech: ["React", "TypeScript", "Python", "FastAPI", "Raspberry Pi"],
+        images: [
+            "fotonex-panel.png",
+            "fotonex-teclado.png",
+            "fotonex-grabando.png",
+            "fotonex-almacenamiento.png"
+        ],
+        device: "kiosk",
+        url: null
+    },
+    {
         title: "G4 Company S.A",
-        description: "Plataforma integral de logística empresarial. Implementa generación de facturas en PDF, sincronización de base de datos offline y una arquitectura robusta para garantizar alta disponibilidad.",
+        description: "Plataforma de logística empresarial con generación de facturas en PDF, sincronización de datos offline y respaldo ante cortes de conexión.",
         tech: ["Next.js", "React", "TypeScript", "Tailwind"],
         images: [
             "g4-main.png",
@@ -13,7 +38,7 @@ export const professionalProjects = [
     },
     {
         title: "Delonc Limpieza Profesional",
-        description: "Landing page corporativa optimizada para conversión. Integra la API de WhatsApp Business para automatizar el contacto de clientes y agilizar la solicitud de presupuestos en tiempo real.",
+        description: "Sitio corporativo enfocado en captación de consultas. Integra la API de WhatsApp Business para automatizar el contacto y agilizar presupuestos.",
         tech: ["React", "Tailwind"],
         images: [
             "home-delonc.png",
@@ -22,47 +47,22 @@ export const professionalProjects = [
         url: "https://delonc-limpieza-profesional.netlify.app"
     },
     {
-        title: "E-commerce ExtraRango",
-        description: "Plataforma B2B con panel de administración. Incluye carrito dinámico, sincronización de precios vía API del dólar en tiempo real, gestión integral de inventario y generación de remitos.",
-        tech: ["Next.js", "Tailwind", "MySQL", "Prisma"],
-        images: [
-            "home-extrarango.png",
-            "admin-panel-extrarango.png",
-            "login-extrarango.png",
-            "register-extrarango.png"
-        ],
-        url: "https://www.extrarango.com"
-    },
-    {
         title: "Portfolio de Modelaje Runway",
-        description: "Portfolio visual de alto rendimiento con enfoque en UI/UX. Incluye galería multimedia optimizada, animaciones fluidas y diseño completamente responsivo adaptado a dispositivos móviles.",
+        description: "Sitio visual con galería multimedia optimizada y diseño adaptable para escritorio y teléfonos.",
         tech: ["React", "Tailwind"],
         images: [
             "portada-agus.png",
             "gallery-agus.png"
         ],
         url: "https://aixabacur.netlify.app"
-    },
-    {
-        title: "Fotonex Studio 360",
-        description: "Sistema embebido de fotografía y video 360° para digitalizar productos. Una Raspberry Pi 5 sincroniza plato giratorio, iluminación PWM y cámara, operado desde una interfaz táctil en modo kiosco con teclado virtual, presets de ángulos y almacenamiento por SKU.",
-        tech: ["React", "TypeScript", "Python", "FastAPI", "Raspberry Pi"],
-        images: [
-            "fotonex-panel.png",
-            "fotonex-teclado.png",
-            "fotonex-grabando.png",
-            "fotonex-almacenamiento.png"
-        ],
-        device: "kiosk",
-        url: null
     }
 ];
 
 export const universityProjects = [
     {
         title: "StreamTunes - Streaming Musical Independiente",
-        description: "Plataforma de streaming para bandas independientes, sin publicidad. Reproductor con manejo de interrupciones, perfiles de banda con roles, donaciones en tiempo real vía WebSockets, moderación comunitaria y panel de métricas procesadas en segundo plano con Isolates.",
-        tech: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
+        description: "App móvil multiplataforma de streaming sin publicidad construida bajo arquitectura MVVM. Incluye reproductor con manejo de interrupciones, Supabase (auth, realtime y storage), pasarela de pagos con MercadoPago y Supabase Functions, donaciones vía WebSockets y métricas en segundo plano con Isolates.",
+        tech: ["Flutter", "Dart", "Supabase", "PostgreSQL", "MercadoPago"],
         images: [
             "home-streamtunes.png",
             "player-streamtunes.png",
@@ -74,7 +74,7 @@ export const universityProjects = [
     },
     {
         title: "ParkScan - Gestión de Estacionamiento",
-        description: "Sistema integral y moderno para la gestión, control y automatización de playas de estacionamiento. Permite el control de ingresos y egresos vía QR, automatización de cobros y administración de sectores en tiempo real.",
+        description: "Sistema para administrar playas de estacionamiento con control de ingresos y egresos por QR, cálculo automático de tarifas y ocupación por sectores.",
         tech: ["React 19", "Vite", "Supabase", "TailwindCSS v4"],
         images: [
             "Home-ParkScan.png",
@@ -85,7 +85,7 @@ export const universityProjects = [
     },
     {
         title: "DespensaITU - Gestión de Alimentos y Bodega",
-        description: "Migración completa de un monolito de escritorio a una arquitectura web moderna desacoplada en dos capas. Backend REST API seguro y robusto en Java junto con un cliente web altamente interactivo.",
+        description: "Migración de una aplicación de escritorio monolítica a una arquitectura web en dos capas, con API REST en Java y cliente web interactivo.",
         tech: ["Spring Boot 3.5", "Java 25", "React", "H2 Database"],
         images: [
             "Despensa-ITU.png"

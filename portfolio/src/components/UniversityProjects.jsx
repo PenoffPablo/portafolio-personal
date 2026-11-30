@@ -8,7 +8,7 @@ const UniversityProjects = () => (
         kicker="Académico"
         title="Proyectos"
         titleAccent="Universitarios"
-        subtitle="Aplicando teoría y construyendo arquitecturas robustas en el ámbito académico."
+        subtitle="Trabajos académicos de la Tecnicatura en Desarrollo de Software (ITU UNCUYO), enfocados en arquitectura backend, aplicaciones móviles y sistemas de gestión."
         projects={universityProjects}
         linkLabel="Ver Proyecto"
         privateLabelText="Proyecto Académico"

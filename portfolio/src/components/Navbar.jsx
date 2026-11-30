@@ -46,19 +46,20 @@ const Navbar = () => {
     return (
         <>
             <nav
+                aria-label="Principal"
                 className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-                    scrolled || isOpen ? 'border-b border-line bg-ink/80 backdrop-blur-md' : 'border-b border-transparent'
+                    scrolled || isOpen ? 'border-b border-line bg-ink/85 backdrop-blur-md' : 'border-b border-transparent'
                 }`}
             >
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
                     <a href="#inicio" className="group flex items-center gap-3" onClick={() => setIsOpen(false)}>
-                        <span className="grid h-9 w-9 place-items-center rounded-full border border-line font-display text-sm font-bold tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
+                        <span className="grid h-9 w-9 place-items-center rounded-full border border-edge font-display text-sm font-bold tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
                             PP
                         </span>
                         <span className="hidden font-display text-sm font-medium text-paper sm:block">Pablo Penoff</span>
                     </a>
 
-                    <ul className="relative hidden items-center gap-1 rounded-full border border-line bg-surface/60 p-1 md:flex">
+                    <ul className="relative hidden items-center gap-1 rounded-full border border-edge/80 bg-surface/80 p-1 md:flex">
                         <span
                             aria-hidden="true"
                             className="absolute bottom-1 top-1 rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
@@ -71,8 +72,8 @@ const Navbar = () => {
                                     <a
                                         ref={(el) => { linkRefs.current[link.section] = el; }}
                                         href={link.href}
-                                        className={`relative z-10 block rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
-                                            isActive ? 'text-ink' : 'text-muted hover:text-paper'
+                                        className={`relative z-10 block rounded-full px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.11em] transition-colors duration-300 ${
+                                            isActive ? 'text-ink' : 'text-paper/80 hover:text-paper'
                                         }`}
                                         {...(isActive ? { 'aria-current': 'page' } : {})}
                                     >
@@ -85,7 +86,7 @@ const Navbar = () => {
 
                     <a
                         href="#contacto"
-                        className="hidden items-center gap-2 rounded-full border border-line px-3.5 py-1.5 transition-colors hover:border-accent md:inline-flex"
+                        className="hidden items-center gap-2 rounded-full border border-edge bg-surface/60 px-3.5 py-1.5 transition-colors hover:border-accent md:inline-flex"
                     >
                         <span className="h-2 w-2 rounded-full bg-accent dot-live" aria-hidden="true" />
                         <span className="kicker text-paper">Disponible</span>
@@ -95,7 +96,7 @@ const Navbar = () => {
                         <a
                             href="#contacto"
                             onClick={() => setIsOpen(false)}
-                            className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-accent hover:text-accent"
+                            className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-edge bg-surface/80 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-paper transition-colors hover:border-accent hover:text-accent"
                         >
                             <span className="h-1.5 w-1.5 rounded-full bg-accent dot-live" aria-hidden="true" />
                             Contacto
@@ -105,7 +106,7 @@ const Navbar = () => {
                             onClick={() => setIsOpen(!isOpen)}
                             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
                             aria-expanded={isOpen}
-                            className="relative grid h-10 w-10 place-items-center rounded-full border border-line"
+                            className="relative grid h-10 w-10 place-items-center rounded-full border border-edge"
                         >
                             <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? 'rotate-45' : '-translate-y-1'}`} />
                             <span className={`absolute h-px w-4 bg-paper transition-transform duration-300 ${isOpen ? '-rotate-45' : 'translate-y-1'}`} />
@@ -154,7 +155,7 @@ const Navbar = () => {
                                 rel="noopener noreferrer"
                                 className="link-draw pb-0.5 text-paper hover:text-accent"
                             >
-                                {s.label} ↗
+                                {s.label} <span aria-hidden="true">↗</span>
                             </a>
                         ))}
                         <a href={`mailto:${EMAIL}`} className="font-mono text-xs text-muted hover:text-accent">

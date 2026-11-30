@@ -47,8 +47,8 @@ const ProjectRow = ({ project, index, total, linkLabel, privateLabelText, isMobi
                 <p className="kicker mt-4 flex flex-wrap gap-x-3 gap-y-1 md:mt-6">
                     {project.tech.map((tech, i) => (
                         <span key={tech} className="flex gap-3">
-                            <span className="text-paper/80">{tech}</span>
-                            {i < project.tech.length - 1 && <span aria-hidden="true">/</span>}
+                            <span className="text-paper/85">{tech}</span>
+                            {i < project.tech.length - 1 && <span className="text-muted/60" aria-hidden="true">/</span>}
                         </span>
                     ))}
                 </p>
@@ -59,13 +59,13 @@ const ProjectRow = ({ project, index, total, linkLabel, privateLabelText, isMobi
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group/link inline-flex min-h-[40px] items-center gap-3 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-accent hover:bg-accent hover:text-ink"
+                            className="group/link inline-flex min-h-[40px] items-center gap-3 rounded-full border border-edge px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-accent hover:bg-accent hover:text-ink"
                         >
                             {linkLabel}
-                            <span className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">↗</span>
+                            <span aria-hidden="true" className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">↗</span>
                         </a>
                     ) : (
-                        <span className="inline-flex min-h-[40px] cursor-not-allowed select-none items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-muted" title={privateLabelText}>
+                        <span className="inline-flex min-h-[40px] cursor-not-allowed select-none items-center gap-2 rounded-full border border-edge px-5 py-2.5 text-sm text-muted" title={privateLabelText}>
                             {privateLabelText}
                             <LockIcon />
                         </span>
@@ -251,7 +251,7 @@ const ProjectSection = ({
             id={id}
             aria-roledescription={isMobile ? 'carousel' : undefined}
             aria-label={isMobile ? `${title} ${titleAccent}` : undefined}
-            className={`py-16 md:py-32 ${className}`}
+            className={`pt-14 pb-16 md:pt-20 md:pb-28 ${className}`}
         >
             <div className="mx-auto max-w-7xl px-5 md:px-10">
                 <header className="mb-8 grid gap-4 md:mb-16 md:grid-cols-12 md:items-end md:gap-6">
@@ -307,17 +307,17 @@ const ProjectSection = ({
                                 type="button"
                                 onClick={() => stepSlide(-1)}
                                 aria-label="Proyecto anterior"
-                                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface/80 text-paper transition-colors hover:border-accent hover:text-accent [touch-action:manipulation]"
+                                className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface/80 text-paper transition-colors hover:border-accent hover:text-accent [touch-action:manipulation]"
                             >
-                                ←
+                                <span aria-hidden="true">←</span>
                             </button>
                             <button
                                 type="button"
                                 onClick={() => stepSlide(1)}
                                 aria-label="Proyecto siguiente"
-                                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface/80 text-paper transition-colors hover:border-accent hover:text-accent [touch-action:manipulation]"
+                                className="grid h-9 w-9 place-items-center rounded-full border border-edge bg-surface/80 text-paper transition-colors hover:border-accent hover:text-accent [touch-action:manipulation]"
                             >
-                                →
+                                <span aria-hidden="true">→</span>
                             </button>
                         </div>
                     </div>

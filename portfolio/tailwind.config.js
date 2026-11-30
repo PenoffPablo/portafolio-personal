@@ -9,9 +9,10 @@ export default {
             colors: {
                 ink: '#0b0b0c',
                 surface: '#141416',
-                line: 'rgba(255, 255, 255, 0.09)',
+                line: 'rgba(255, 255, 255, 0.14)',
+                edge: '#66666e',
                 paper: '#ededed',
-                muted: '#8a8a8f',
+                muted: '#a8a8b0',
                 accent: '#d4ff3a',
             },
             fontFamily: {
