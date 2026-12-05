@@ -58,6 +58,22 @@ export const professionalProjects = [
     }
 ];
 
+export const personalProjects = [
+    {
+        title: "Gastronomía MZA - Pedidos Online",
+        description: "Plataforma de pedidos para locales gastronómicos con delivery por zonas, retiro en el local y pedidos desde la mesa vía QR. El pedido se envía armado por WhatsApp, y un panel de administración gestiona comandas en tiempo real, tickets térmicos, catálogo, promociones y personal.",
+        tech: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma"],
+        images: [
+            "gastronomia-home.png",
+            "gastronomia-carta.png",
+            "gastronomia-producto.png",
+            "gastronomia-pedido.png",
+            "gastronomia-checkout.png"
+        ],
+        url: null
+    }
+];
+
 export const universityProjects = [
     {
         title: "StreamTunes - Streaming Musical Independiente",

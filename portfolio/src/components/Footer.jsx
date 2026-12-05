@@ -113,7 +113,7 @@ const Footer = () => {
     return (
         <footer id="contacto" className="relative overflow-hidden border-t border-line" onPointerMove={onMove} onPointerLeave={onLeave}>
             <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-20 md:px-10 md:pt-36">
-                <span className="kicker">(04) — Contacto</span>
+                <span className="kicker">(05) — Contacto</span>
 
                 <div className="relative mt-6">
                     <TextBlurReveal

@@ -2,10 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import useActiveSection from '../hooks/useActiveSection';
 import { EMAIL, SOCIALS } from '../data/contactData';
 
-const sectionIds = ['inicio', 'trabajos', 'proyectos-universitarios', 'habilidades', 'contacto'];
+const sectionIds = ['inicio', 'trabajos', 'proyectos-personales', 'proyectos-universitarios', 'habilidades', 'contacto'];
 
 const navLinks = [
     { href: '#trabajos', label: 'Trabajos', section: 'trabajos' },
+    { href: '#proyectos-personales', label: 'Personales', section: 'proyectos-personales' },
     { href: '#proyectos-universitarios', label: 'Universidad', section: 'proyectos-universitarios' },
     { href: '#habilidades', label: 'Habilidades', section: 'habilidades' },
     { href: '#contacto', label: 'Contacto', section: 'contacto' },

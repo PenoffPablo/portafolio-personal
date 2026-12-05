@@ -4,7 +4,7 @@ import { universityProjects } from '../data/projectsData';
 const UniversityProjects = () => (
     <ProjectSection
         id="proyectos-universitarios"
-        index="02"
+        index="03"
         kicker="Académico"
         title="Proyectos"
         titleAccent="Universitarios"

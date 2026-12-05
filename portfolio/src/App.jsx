@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
+import PersonalProjects from './components/PersonalProjects';
 import UniversityProjects from './components/UniversityProjects';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
@@ -19,6 +20,7 @@ function App() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <Projects />
+        <PersonalProjects />
         <UniversityProjects />
         <Skills />
       </main>

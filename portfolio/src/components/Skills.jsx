@@ -11,7 +11,7 @@ const Skills = () => {
             <div className="mx-auto max-w-7xl px-5 md:px-10">
                 <header className="mb-10 grid gap-4 md:mb-20 md:grid-cols-12 md:items-end md:gap-6">
                     <div className="md:col-span-7">
-                        <span className="kicker">(03) — Stack</span>
+                        <span className="kicker">(04) — Stack</span>
                         <TextBlurReveal
                             as="h2"
                             text={[
