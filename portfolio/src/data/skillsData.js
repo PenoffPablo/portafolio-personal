@@ -7,15 +7,17 @@ export const skills = [
             { name: "TypeScript" },
             { name: "JavaScript (ES6+)" },
             { name: "Tailwind CSS" },
+            { name: "Three.js" },
             { name: "HTML5 & CSS3" },
             { name: "Vite" },
         ]
     },
     {
-        category: "Mobile",
+        category: "Mobile & Desktop",
         technologies: [
             { name: "Flutter" },
             { name: "Dart" },
+            { name: "Tauri" },
         ]
     },
     {
@@ -54,6 +56,7 @@ export const skills = [
             { name: "AWS" },
             { name: "Docker" },
             { name: "Kubernetes" },
+            { name: "Firebase" },
         ]
     },
     {

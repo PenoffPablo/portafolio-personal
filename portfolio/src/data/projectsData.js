@@ -60,16 +60,38 @@ export const professionalProjects = [
 
 export const personalProjects = [
     {
-        title: "Gastronomía MZA - Pedidos Online",
-        description: "Plataforma de pedidos para locales gastronómicos con delivery por zonas, retiro en el local y pedidos desde la mesa vía QR. El pedido se envía armado por WhatsApp, y un panel de administración gestiona comandas en tiempo real, tickets térmicos, catálogo, promociones y personal.",
-        tech: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma"],
+        title: "Comidini — Plataforma Gastronómica Multi-tenant",
+        description: "Plataforma SaaS multi-tenant para locales gastronómicos (ex Gastronomía MZA). Cada local opera en su subdominio con carta online, delivery por zonas, retiro y mesas con QR (HMAC), cobros con Mercado Pago, tablero de cocina en tiempo real, comandas de 80 mm, push (FCM), MFA TOTP y panel superadmin.",
+        tech: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma", "Mercado Pago"],
         images: [
             "gastronomia-home.png",
             "gastronomia-carta.png",
             "gastronomia-producto.png",
-            "gastronomia-pedido.png",
-            "gastronomia-checkout.png"
+            "gastronomia-pedido.png"
         ],
+        url: null
+    },
+    {
+        title: "Comidini App — App Móvil en Flutter",
+        description: "App móvil Android/iOS en Flutter y Riverpod conectada a la API de Comidini. Reúne acceso para clientes (escáner QR, mapa, carrito y seguimiento en vivo), personal del local (cocina, pedidos, alertas sonoras, push FCM y MFA) y panel superadmin de locales y abonos.",
+        tech: ["Flutter", "Dart", "Riverpod", "Firebase FCM", "REST API"],
+        images: [
+            "comidini-app-connect.png",
+            "comidini-app-cocina.png",
+            "comidini-app-locales.png"
+        ],
+        url: null
+    },
+    {
+        title: "ZOWI — Compañera Virtual de Escritorio",
+        description: "Asistente virtual de escritorio con Tauri v2, React y avatar 2D animado por capas (y soporte VRM 3D con Three.js) con lip-sync, gestos y 8 emociones. Backend en Python y FastAPI por WebSockets con Silero VAD, Whisper (Groq), guardrail, NVIDIA Nemotron en streaming, TTS modular y Supabase.",
+        tech: ["Tauri v2", "React", "TypeScript", "Three.js", "Python", "FastAPI"],
+        images: [
+            "zowi-launcher.png",
+            "zowi-overlay.png",
+            "zowi-settings.png"
+        ],
+        device: "desktop",
         url: null
     }
 ];

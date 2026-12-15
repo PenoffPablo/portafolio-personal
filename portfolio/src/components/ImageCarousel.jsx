@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-// Marcos de dispositivo: 'phone' (vertical, por defecto) o 'kiosk' (pantalla táctil horizontal 5:3, ej. Raspberry Pi 7")
+// Marcos de dispositivo: 'phone' (vertical, por defecto), 'kiosk' (pantalla táctil horizontal 5:3) o 'desktop' (ventana 16:10)
 const frames = {
     phone: {
         wrapper: 'px-4 py-3 md:px-6',
@@ -10,6 +10,10 @@ const frames = {
         wrapper: 'flex-col px-12 py-5 sm:px-14 md:px-10 md:py-6',
         screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-[7px] border-[#18181b] ring-1 ring-white/10 md:border-[9px]',
     },
+    desktop: {
+        wrapper: 'px-6 py-4 sm:px-10 md:px-8 md:py-6',
+        screen: 'aspect-[16/10] w-full max-w-[460px] rounded-2xl border border-white/15 ring-4 ring-black/60',
+    },
 };
 
 const ImageCarousel = ({ images, title, device = 'phone' }) => {
@@ -17,6 +21,7 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
 
     if (!images || images.length === 0) return null;
     const isKiosk = device === 'kiosk';
+    const isPhone = device === 'phone' || !(device in frames);
     const frame = frames[device] || frames.phone;
 
     const go = (by) => (e) => {
@@ -29,7 +34,7 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
             {/* Mockup del dispositivo */}
             <div className={`absolute inset-0 flex items-center justify-center ${frame.wrapper}`}>
                 <div className={`relative overflow-hidden bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ${frame.screen}`}>
-                    {!isKiosk && (
+                    {isPhone && (
                         <div className="absolute left-1/2 top-1.5 z-30 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-neutral-800 ring-1 ring-neutral-700" />
                     )}
 
@@ -55,7 +60,7 @@ const ImageCarousel = ({ images, title, device = 'phone' }) => {
                         ))}
                     </div>
 
-                    {!isKiosk && (
+                    {isPhone && (
                         <div className="absolute bottom-1.5 left-1/2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" />
                     )}
                 </div>
