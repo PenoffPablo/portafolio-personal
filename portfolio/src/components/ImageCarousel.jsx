@@ -5,7 +5,8 @@ const frames = {
     phone: {
         wrapper: 'px-4 py-3 md:px-6',
         // Aspect ratio ~9:19.5 (típico móvil moderno). Ancho mayor para que no se vea cuadrado.
-        screen: 'h-full max-h-[460px] w-[180px] rounded-[24px] border border-white/15 ring-4 ring-black/60 md:w-[230px] md:rounded-[28px] md:max-h-[520px]',
+        // Responsive: más bajo en mobile para que quepa en el carousel horizontal
+        screen: 'h-full max-h-[320px] w-[180px] rounded-[24px] border border-white/15 ring-4 ring-black/60 md:max-h-[460px] md:w-[230px] md:rounded-[28px] lg:max-h-[520px]',
     },
     kiosk: {
         wrapper: 'flex-col px-12 py-5 sm:px-14 md:px-10 md:py-6',
