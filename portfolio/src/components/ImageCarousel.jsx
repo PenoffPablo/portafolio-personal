@@ -4,7 +4,8 @@ import { useState } from 'react';
 const frames = {
     phone: {
         wrapper: 'px-4 py-3 md:px-6',
-        screen: 'h-full max-h-[420px] w-[154px] rounded-[22px] border border-white/15 ring-4 ring-black/60 md:w-[200px] md:rounded-[26px]',
+        // Aspect ratio ~9:19.5 (típico móvil moderno). Ancho mayor para que no se vea cuadrado.
+        screen: 'h-full max-h-[460px] w-[180px] rounded-[24px] border border-white/15 ring-4 ring-black/60 md:w-[230px] md:rounded-[28px] md:max-h-[520px]',
     },
     kiosk: {
         wrapper: 'flex-col px-12 py-5 sm:px-14 md:px-10 md:py-6',
