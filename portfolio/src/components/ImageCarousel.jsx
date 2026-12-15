@@ -4,16 +4,16 @@ import { useState } from 'react';
 const frames = {
     phone: {
         wrapper: 'px-4 py-3 md:px-6',
-        // Aspect ratio ~9:19.5 (típico móvil moderno). Ancho mayor para que no se vea cuadrado.
-        // Responsive: más bajo en mobile para que quepa en el carousel horizontal
-        screen: 'h-full max-h-[320px] w-[180px] rounded-[24px] border border-white/15 ring-4 ring-black/60 md:max-h-[460px] md:w-[230px] md:rounded-[28px] lg:max-h-[520px]',
+        // Aspect ratio ~9:19.5 (típico móvil moderno). El ancho se deriva del alto disponible (h-full)
+        // para que NUNCA se vea cuadrado en ningún breakpoint.
+        screen: 'h-full w-auto max-w-full aspect-[9/19.5] rounded-[24px] border border-white/15 ring-4 ring-black/60 md:rounded-[28px]',
     },
     kiosk: {
-        wrapper: 'flex-col px-12 py-5 sm:px-14 md:px-10 md:py-6',
-        screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-[7px] border-[#18181b] ring-1 ring-white/10 md:border-[9px]',
+        wrapper: 'flex-col px-4 py-4 sm:px-8 md:px-10 md:py-6',
+        screen: 'aspect-[5/3] w-full max-w-[460px] rounded-xl border-4 border-[#18181b] ring-1 ring-white/10 md:border-[9px]',
     },
     desktop: {
-        wrapper: 'px-6 py-4 sm:px-10 md:px-8 md:py-6',
+        wrapper: 'px-4 py-4 sm:px-10 md:px-8 md:py-6',
         screen: 'aspect-[16/10] w-full max-w-[460px] rounded-2xl border border-white/15 ring-4 ring-black/60',
     },
 };

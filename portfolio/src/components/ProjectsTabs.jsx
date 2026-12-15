@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ProjectSection from './ProjectSection';
 import { professionalProjects, personalProjects, universityProjects } from '../data/projectsData';
 
@@ -44,24 +44,37 @@ const tabs = [
 const ProjectsTabs = () => {
     const [activeTab, setActiveTab] = useState(0);
     const tabRefs = useRef({});
+    const navRef = useRef(null);
 
     // Update underline position
-    useLayoutEffect(() => {
+    const updateUnderline = () => {
         const el = tabRefs.current[activeTab];
         if (!el) return;
         const parent = el.parentElement;
         parent.style.setProperty('--line-left', `${el.offsetLeft}px`);
         parent.style.setProperty('--line-width', `${el.offsetWidth}px`);
+    };
+
+    useLayoutEffect(() => {
+        updateUnderline();
+    }, [activeTab]);
+
+    // Recalculate on window resize (e.g., mobile rotation)
+    useEffect(() => {
+        const onResize = () => updateUnderline();
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
     }, [activeTab]);
 
     return (
         <section id="proyectos" className="border-t border-line">
             <div className="mx-auto max-w-7xl px-5 md:px-10">
                 
-                {/* Selector de categorías destacado */}
+                {/* Selector de categorías destacado - responsive, sin desbordar */}
                 <nav 
+                    ref={navRef}
                     aria-label="Categorías de proyectos" 
-                    className="relative flex justify-center gap-6 md:gap-8 mb-12 md:mb-16 mt-8 md:mt-12 p-4 md:p-6 rounded-2xl border border-edge/50 bg-surface/40 backdrop-blur-sm"
+                    className="relative flex justify-center gap-1 sm:gap-4 md:gap-8 mb-12 md:mb-16 mt-8 md:mt-12 p-2 sm:p-4 md:p-6 rounded-2xl border border-edge/50 bg-surface/40 backdrop-blur-sm w-fit max-w-full mx-auto overflow-x-auto"
                     style={{ '--line-left': 0, '--line-width': 0 }}
                 >
                     {/* Línea de acento animada */}
@@ -76,7 +89,7 @@ const ProjectsTabs = () => {
                             ref={(el) => { tabRefs.current[i] = el; }}
                             type="button"
                             onClick={() => setActiveTab(i)}
-                            className={`relative z-10 flex items-center gap-2 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.11em] transition-all duration-300 ${
+                            className={`relative z-10 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2.5 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.11em] whitespace-nowrap transition-all duration-300 ${
                                 i === activeTab 
                                     ? 'text-accent' 
                                     : 'text-paper/60 hover:text-paper/90'
@@ -84,7 +97,7 @@ const ProjectsTabs = () => {
                             aria-current={i === activeTab ? 'page' : undefined}
                         >
                             {tab.label}
-                            <span className={`text-[10px] font-mono tabular-nums transition-opacity duration-300 ${
+                            <span className={`text-[9px] sm:text-[10px] font-mono tabular-nums transition-opacity duration-300 ${
                                 i === activeTab ? 'text-accent/80' : 'text-muted/60'
                             }`}>
                                 ({tab.projects.length})

@@ -74,7 +74,7 @@ const ProjectRow = ({ project, index, total, linkLabel, privateLabelText, isMobi
             </div>
 
             <div className={`order-1 md:col-span-6 ${flipped ? 'md:order-1 md:col-start-1' : 'md:order-2'}`}>
-                <div className="relative h-64 md:h-80 lg:h-96 overflow-hidden rounded-xl border border-line bg-surface md:rounded-2xl">
+                <div className="relative h-72 md:h-96 overflow-hidden rounded-xl border border-line bg-surface md:rounded-2xl">
                     <div
                         aria-hidden="true"
                         className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/0 blur-3xl transition-colors duration-700 group-hover:bg-accent/10"
